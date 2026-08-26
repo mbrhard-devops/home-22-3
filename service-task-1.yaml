@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # Service (по нему будем обращаться из других подов)
+  name: my-app-service
+spec:
+  selector:
+    # Ищем поды с меткой my-app (nginx + multitool)
+    app: my-app
+  ports:
+    - name: nginx
+      # Порт на котором Service слушает
+      port: 80
+      # Порт на который перенаправляем трафик внутри пода           
+      targetPort: 80
+    - name: multitool
+      port: 8080
+      targetPort: 8080
+  # Service доступен только внутри кластера
+  type: ClusterIP

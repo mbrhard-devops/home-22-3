@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multitool-pod
+  labels:
+    run: multitool-pod
+spec:
+  containers:
+    - name: multitool
+      image: wbitt/network-multitool:latest
+      command: ["sleep", "infinity"]
